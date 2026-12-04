@@ -29608,13 +29608,13 @@ VerticalAlignment="Center",
 }),
 ai,
 ac("UIPadding",{
-PaddingLeft=UDim.new(0,11),
-PaddingRight=UDim.new(0,11),
+PaddingLeft=UDim.new(0,14),
+PaddingRight=UDim.new(0,14),
 }),
 }),
 ac("UIPadding",{
-PaddingLeft=UDim.new(0,14),
-PaddingRight=UDim.new(0,14),
+PaddingLeft=UDim.new(0,20),
+PaddingRight=UDim.new(0,20),
 })
 })
 
@@ -31493,9 +31493,9 @@ Callback=ak.Callback or function()end,
 UIElements={},
 IsFocusing=false,
 
-Width=ak.Width or 130,
+Width=ak.Width or 145,
 TextBoxWidth=ak.Window.NewElements and 40 or 30,
-ThumbSize=13,
+ThumbSize=15,
 IconSize=26,
 }
 if al.Icons=={}then
@@ -31584,7 +31584,7 @@ Tags=ak.Tags,
 
 al.UIElements.SliderIcon=ae.NewRoundFrame(99,"Squircle",{
 ImageTransparency=0.95,
-Size=UDim2.new(1,not al.IsTextbox and-aw or(-al.TextBoxWidth-8),0,4),
+Size=UDim2.new(1,not al.IsTextbox and-aw or(-al.TextBoxWidth-8),0,5),
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
 Name="Frame",
@@ -31732,6 +31732,9 @@ if aB then
 am=(aB.UserInputType==Enum.UserInputType.Touch)
 ay.ScrollingEnabled=false
 ai=true
+if al.UIElements.SliderValue then
+al.UIElements.SliderValue.Visible=false
+end
 
 local b=am and aB.Position.X or ac:GetMouseLocation().X
 local d=math.clamp(
@@ -31794,6 +31797,9 @@ ay.ScrollingEnabled=true
 ak.WindUI.CurrentInput=nil
 
 -- Return to the normal white slider thumb when dragging ends.
+if al.UIElements.SliderValue then
+al.UIElements.SliderValue.Visible=true
+end
 if ax then
 ax:Close(false)
 ax.Container.Visible=false
