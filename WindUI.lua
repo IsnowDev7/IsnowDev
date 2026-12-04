@@ -29613,8 +29613,8 @@ PaddingRight=UDim.new(0,11),
 }),
 }),
 ac("UIPadding",{
-PaddingLeft=UDim.new(0,4),
-PaddingRight=UDim.new(0,4),
+PaddingLeft=UDim.new(0,8),
+PaddingRight=UDim.new(0,8),
 })
 })
 
@@ -31670,7 +31670,8 @@ false
 )
 ax.Container.AnchorPoint=Vector2.new(0.5,0.5)
 ax.Container.Position=UDim2.new(0.5,0,0.5,0)
-ax:Open()
+-- Keep the colored value capsule hidden until the slider is actively dragged.
+ax.Container.Visible=false
 end
 
 function al.Lock(ay)
@@ -31766,6 +31767,12 @@ ai=false
 ay.ScrollingEnabled=true
 
 ak.WindUI.CurrentInput=nil
+
+-- Return to the normal white slider thumb when dragging ends.
+if ax then
+ax:Close(false)
+ax.Container.Visible=false
+end
 
 if ak.Window.NewElements then
 ag(al.UIElements.SliderIcon.Frame.Thumb,0.2,{
