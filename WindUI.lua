@@ -29613,11 +29613,12 @@ PaddingRight=UDim.new(0,11),
 }),
 }),
 ac("UIPadding",{
-PaddingLeft=UDim.new(0,8),
-PaddingRight=UDim.new(0,8),
+PaddingLeft=UDim.new(0,14),
+PaddingRight=UDim.new(0,14),
 })
 })
 
+-- Keep the draggable overlay exactly as wide as the visible open button.
 ag.Button=ao
 
 
@@ -31668,8 +31669,9 @@ true,
 "Small",
 false
 )
-ax.Container.AnchorPoint=Vector2.new(0.5,0.5)
-ax.Container.Position=UDim2.new(0.5,0,0.5,0)
+-- Place the colored value capsule above the white slider thumb.
+ax.Container.AnchorPoint=Vector2.new(0.5,1)
+ax.Container.Position=UDim2.new(0.5,0,0,-8)
 -- Keep the colored value capsule hidden until the slider is actively dragged.
 ax.Container.Visible=false
 end
