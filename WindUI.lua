@@ -31486,7 +31486,8 @@ LockedTitle=ak.LockedTitle,
 Value=ak.Value or{},
 Icons=ak.Icons or nil,
 IsTooltip=ak.IsTooltip~=false,
-IsTextbox=ak.IsTextbox,
+-- Keep the value in the thumb by default; callers can opt into the side textbox.
+IsTextbox=ak.IsTextbox==true,
 Step=ak.Step or 1,
 Callback=ak.Callback or function()end,
 UIElements={},
@@ -31619,9 +31620,29 @@ ImageColor3=Color3.new(1,1,1),
 Name="Highlight",
 ImageTransparency=0.5,
 }),
+af("TextLabel",{
+Name="Value",
+Size=UDim2.new(1,0,1,0),
+BackgroundTransparency=1,
+Text=FormatValue(ap),
+TextColor3=Color3.new(0,0,0),
+TextSize=11,
+FontFace=Font.new(ae.Font,Enum.FontWeight.SemiBold),
+TextXAlignment="Center",
+TextYAlignment="Center",
+ZIndex=2,
+}),
 }),
 }),
 })
+
+al.UIElements.SliderValue=al.UIElements.SliderIcon.Frame.Thumb:FindFirstChild("Value")
+
+local function UpdateSliderValueLabel(value)
+if al.UIElements.SliderValue then
+al.UIElements.SliderValue.Text=FormatValue(value)
+end
+end
 
 al.UIElements.SliderContainer=af("Frame",{
 Size=UDim2.new(al.Title==nil and 1 or 0,al.Title==nil and 0 or al.Width,0,0),
@@ -31725,6 +31746,7 @@ aA=math.clamp(aA,al.Value.Min or 0,al.Value.Max or 100)
 if aA~=aq then
 ag(al.UIElements.SliderIcon.Frame,0.05,{Size=UDim2.new(d,0,1,0)}):Play()
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aA)
+UpdateSliderValueLabel(aA)
 if ax then
 ax.TitleFrame.Text=FormatValue(aA)
 end
@@ -31746,6 +31768,7 @@ aA=CalculateValue(al.Value.Min+g*(al.Value.Max-al.Value.Min))
 if aA~=aq then
 ag(al.UIElements.SliderIcon.Frame,0.05,{Size=UDim2.new(g,0,1,0)}):Play()
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aA)
+UpdateSliderValueLabel(aA)
 if ax then
 ax.TitleFrame.Text=FormatValue(aA)
 end
@@ -31803,6 +31826,7 @@ aA=CalculateValue(al.Value.Min+b*(al.Value.Max-al.Value.Min))
 if aA~=aq then
 ag(al.UIElements.SliderIcon.Frame,0.05,{Size=UDim2.new(b,0,1,0)}):Play()
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aA)
+UpdateSliderValueLabel(aA)
 if ax then
 ax.TitleFrame.Text=FormatValue(aA)
 end
@@ -31846,6 +31870,7 @@ if aA then
 al:Set(aA)
 else
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aq)
+UpdateSliderValueLabel(aq)
 if ax then
 ax.TitleFrame.Text=FormatValue(aq)
 end
