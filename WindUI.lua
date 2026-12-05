@@ -31638,7 +31638,6 @@ false
 )
 ax.Container.AnchorPoint=Vector2.new(0.5,1)
 ax.Container.Position=UDim2.new(0.5,0,0,-8)
-ax:Open()
 end
 
 function al.Lock(ay)
@@ -35923,6 +35922,7 @@ function ao.New(ap,aq)
 local ar={
 __type="Tab",
 Title=ap.Title or"Tab",
+IconOnly=ap.IconOnly or false,
 Desc=ap.Desc,
 Icon=ap.Icon,
 IconColor=ap.IconColor,
@@ -36019,6 +36019,7 @@ VerticalAlignment="Center",
 }),
 al("TextLabel",{
 Text=ar.Title,
+Visible=not ar.IconOnly,
 ThemeTag={
 TextColor3="TabTitle",
 },
