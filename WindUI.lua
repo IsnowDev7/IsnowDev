@@ -25642,7 +25642,11 @@ Colors={
 },
 }.IconFrame
 J.Parent=H
-H.ImageLabel=J:FindFirstChildWhichIsA("ImageLabel",true)or Instance.new("ImageLabel")
+local tweenLabel=Instance.new("ImageLabel")
+tweenLabel.Name="ImageLabel"
+tweenLabel.BackgroundTransparency=1
+tweenLabel.Size=UDim2.new(0,0,0,0)
+tweenLabel.Parent=H
 elseif string.find(v,"http")and not string.find(v,"roblox.com")then
 local J="WindUI/"..A.."/assets/."..B.."-"..x..".png"
 local L,M=pcall(function()
