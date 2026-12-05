@@ -25631,7 +25631,9 @@ CornerRadius=UDim.new(0,z),
 }),
 })
 if l.Icon2(v)then
-H.ImageLabel:Destroy()
+-- Keep the real ImageLabel child as a compatibility handle for shared icon code.
+-- The Lucide renderer is added alongside it and remains the visible icon.
+H.ImageLabel.Visible=false
 
 local J=l.Image{
 Icon=v,
@@ -25642,9 +25644,6 @@ Colors={
 },
 }.IconFrame
 J.Parent=H
--- Lucide icons have no ImageLabel of their own: point ImageLabel at the real image
--- (or a harmless placeholder) so callers that tween it do not hit nil
-H.ImageLabel=J:FindFirstChildWhichIsA("ImageLabel",true)or Instance.new("ImageLabel")
 elseif string.find(v,"http")and not string.find(v,"roblox.com")then
 local J="WindUI/"..A.."/assets/."..B.."-"..x..".png"
 local L,M=pcall(function()
