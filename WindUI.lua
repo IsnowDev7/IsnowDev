@@ -29485,6 +29485,7 @@ local ak=ac("Frame",{
 Size=UDim2.new(0,36,0,36),
 BackgroundTransparency=1,
 Name="Drag",
+Visible=false,
 },{
 ac("ImageLabel",{
 Image=aj and aj[1],
@@ -29502,6 +29503,7 @@ ImageTransparency=.3,
 })
 local al=ac("Frame",{
 Size=UDim2.new(0,1,1,0),
+Visible=false,
 Position=UDim2.new(0,36,0.5,0),
 AnchorPoint=Vector2.new(0,0.5),
 BackgroundColor3=Color3.new(1,1,1),
@@ -29528,7 +29530,7 @@ Size=UDim2.new(0,0,0,44),
 AutomaticSize="X",
 Parent=am,
 Active=false,
-BackgroundTransparency=.25,
+BackgroundTransparency=.05,
 ZIndex=99,
 BackgroundColor3=Color3.new(0,0,0),
 },{
@@ -29649,10 +29651,10 @@ OnlyIcon=ar.OnlyIcon or false,
 Draggable=ar.Draggable or nil,
 OnlyMobile=ar.OnlyMobile,
 CornerRadius=ar.CornerRadius or UDim.new(1,0),
-StrokeThickness=ar.StrokeThickness or 2,
+StrokeThickness=ar.StrokeThickness or 1,
 Scale=ar.Scale or 1,
 Color=ar.Color
-or ColorSequence.new(Color3.fromHex"40c9ff",Color3.fromHex"e81cff"),
+or ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(255,255,255)),
 }
 
 
@@ -29709,6 +29711,7 @@ ag:SetIcon(as.Icon)
 end
 
 ao.UIStroke.UIGradient.Color=as.Color
+ao.UIStroke.Transparency=ar.Color and 0 or 0.85
 if Glow then
 Glow.UIGradient.Color=as.Color
 end
@@ -31449,7 +31452,7 @@ Locked=ak.Locked or nil,
 LockedTitle=ak.LockedTitle,
 Value=ak.Value or{},
 Icons=ak.Icons or nil,
-IsTooltip=ak.IsTooltip or false,
+IsTooltip=ak.IsTooltip~=false,
 IsTextbox=ak.IsTextbox,
 Step=ak.Step or 1,
 Callback=ak.Callback or function()end,
@@ -31635,6 +31638,7 @@ false
 )
 ax.Container.AnchorPoint=Vector2.new(0.5,1)
 ax.Container.Position=UDim2.new(0.5,0,0,-8)
+ax:Open()
 end
 
 function al.Lock(ay)
@@ -31742,9 +31746,7 @@ ak.Window.NewElements and(al.ThumbSize+4)or(al.ThumbSize+2)
 ),
 },Enum.EasingStyle.Quint,Enum.EasingDirection.InOut):Play()
 end
-if ax then
-ax:Close(false)
-end
+
 end
 end)
 else
