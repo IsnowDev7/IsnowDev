@@ -31745,7 +31745,9 @@ ak.Window.NewElements and(al.ThumbSize+4)or(al.ThumbSize+2)
 ),
 },Enum.EasingStyle.Quint,Enum.EasingDirection.InOut):Play()
 end
-
+if ax then
+ax:Close(false)
+end
 end
 end)
 else
@@ -35922,7 +35924,7 @@ function ao.New(ap,aq)
 local ar={
 __type="Tab",
 Title=ap.Title or"Tab",
-IconOnly=ap.IconOnly or false,
+IconOnly=(ap.IconOnly~=nil and ap.IconOnly)or Window.IconOnly or false,
 Desc=ap.Desc,
 Icon=ap.Icon,
 IconColor=ap.IconColor,
@@ -37323,7 +37325,8 @@ Radius=av.Radius or 16,
 Transparent=av.Transparent or false,
 HideSearchBar=av.HideSearchBar~=false,
 ScrollBarEnabled=av.ScrollBarEnabled or false,
-SideBarWidth=av.SideBarWidth or 200,
+SideBarWidth=av.SideBarWidth or(av.IconOnly and 50 or 200),
+IconOnly=av.IconOnly or false,
 Acrylic=av.Acrylic or false,
 NewElements=av.NewElements or false,
 IgnoreAlerts=av.IgnoreAlerts or false,
