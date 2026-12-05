@@ -25631,9 +25631,7 @@ CornerRadius=UDim.new(0,z),
 }),
 })
 if l.Icon2(v)then
--- Keep the real ImageLabel child as a compatibility handle for shared icon code.
--- The Lucide renderer is added alongside it and remains the visible icon.
-H.ImageLabel.Visible=false
+H.ImageLabel:Destroy()
 
 local J=l.Image{
 Icon=v,
@@ -25644,6 +25642,7 @@ Colors={
 },
 }.IconFrame
 J.Parent=H
+H.ImageLabel=J:FindFirstChildWhichIsA("ImageLabel",true)or Instance.new("ImageLabel")
 elseif string.find(v,"http")and not string.find(v,"roblox.com")then
 local J="WindUI/"..A.."/assets/."..B.."-"..x..".png"
 local L,M=pcall(function()
@@ -25901,8 +25900,8 @@ local e=b.Tween
 local f={
 Size=UDim2.new(0,300,1,-156),
 SizeLower=UDim2.new(0,300,1,-56),
-UICorner=26,
-UIPadding=18,
+UICorner=18,
+UIPadding=14,
 
 Holder=nil,
 NotificationIndex=0,
@@ -29482,7 +29481,6 @@ local ak=ac("Frame",{
 Size=UDim2.new(0,36,0,36),
 BackgroundTransparency=1,
 Name="Drag",
-Visible=false,
 },{
 ac("ImageLabel",{
 Image=aj and aj[1],
@@ -29500,7 +29498,6 @@ ImageTransparency=.3,
 })
 local al=ac("Frame",{
 Size=UDim2.new(0,1,1,0),
-Visible=false,
 Position=UDim2.new(0,36,0.5,0),
 AnchorPoint=Vector2.new(0,0.5),
 BackgroundColor3=Color3.new(1,1,1),
@@ -29527,7 +29524,7 @@ Size=UDim2.new(0,0,0,44),
 AutomaticSize="X",
 Parent=am,
 Active=false,
-BackgroundTransparency=.05,
+BackgroundTransparency=.25,
 ZIndex=99,
 BackgroundColor3=Color3.new(0,0,0),
 },{
@@ -29648,10 +29645,10 @@ OnlyIcon=ar.OnlyIcon or false,
 Draggable=ar.Draggable or nil,
 OnlyMobile=ar.OnlyMobile,
 CornerRadius=ar.CornerRadius or UDim.new(1,0),
-StrokeThickness=ar.StrokeThickness or 1,
+StrokeThickness=ar.StrokeThickness or 2,
 Scale=ar.Scale or 1,
 Color=ar.Color
-or ColorSequence.new(Color3.fromRGB(255,255,255),Color3.fromRGB(255,255,255)),
+or ColorSequence.new(Color3.fromHex"40c9ff",Color3.fromHex"e81cff"),
 }
 
 
@@ -29708,7 +29705,6 @@ ag:SetIcon(as.Icon)
 end
 
 ao.UIStroke.UIGradient.Color=as.Color
-ao.UIStroke.Transparency=ar.Color and 0 or 0.85
 if Glow then
 Glow.UIGradient.Color=as.Color
 end
@@ -31449,7 +31445,7 @@ Locked=ak.Locked or nil,
 LockedTitle=ak.LockedTitle,
 Value=ak.Value or{},
 Icons=ak.Icons or nil,
-IsTooltip=ak.IsTooltip~=false,
+IsTooltip=ak.IsTooltip or false,
 IsTextbox=ak.IsTextbox,
 Step=ak.Step or 1,
 Callback=ak.Callback or function()end,
@@ -31633,9 +31629,8 @@ true,
 "Small",
 false
 )
-ax.Container.AnchorPoint=Vector2.new(0.5,0.5)
-ax.Container.Position=UDim2.new(0.5,0,0.5,0)
-ax:Open()
+ax.Container.AnchorPoint=Vector2.new(0.5,1)
+ax.Container.Position=UDim2.new(0.5,0,0,-8)
 end
 
 function al.Lock(ay)
@@ -31743,7 +31738,9 @@ ak.Window.NewElements and(al.ThumbSize+4)or(al.ThumbSize+2)
 ),
 },Enum.EasingStyle.Quint,Enum.EasingDirection.InOut):Play()
 end
-
+if ax then
+ax:Close(false)
+end
 end
 end)
 else
@@ -35925,7 +35922,6 @@ Icon=ap.Icon,
 IconColor=ap.IconColor,
 IconShape=ap.IconShape,
 IconThemed=ap.IconThemed,
-IconOnly=ap.IconOnly==true,
 Locked=ap.Locked,
 ShowTabTitle=ap.ShowTabTitle,
 TabTitleAlign=ap.TabTitleAlign or"Left",
@@ -36014,7 +36010,6 @@ SortOrder="LayoutOrder",
 Padding=UDim.new(0,2+(Window.UIPadding/2)),
 FillDirection="Horizontal",
 VerticalAlignment="Center",
-HorizontalAlignment=ar.IconOnly and"Center"or"Left",
 }),
 al("TextLabel",{
 Text=ar.Title,
@@ -36028,7 +36023,6 @@ FontFace=Font.new(ak.Font,Enum.FontWeight.Medium),
 TextWrapped=true,
 RichText=true,
 AutomaticSize="Y",
-Visible=not ar.IconOnly,
 LayoutOrder=2,
 TextXAlignment="Left",
 BackgroundTransparency=1,
@@ -39155,23 +39149,10 @@ S,
 local U={}
 
 for V,W in next,N.Buttons do
-if W.Stacked then
-local stackRow=ao("Frame",{
-Size=UDim2.new(1,0,0,36),
-AutomaticSize="None",
-BackgroundTransparency=1,
-Parent=O.UIElements.Main,
-LayoutOrder=5+V,
-})
-local X=ar(W.Title,W.Icon,W.Callback,W.Variant,stackRow,O,true)
-table.insert(U,X)
-X.Size=UDim2.new(1,0,1,0)
-else
 local X=
 ar(W.Title,W.Icon,W.Callback,W.Variant,T,O,true)
 table.insert(U,X)
 X.Size=UDim2.new(1,0,1,0)
-end
 end
 
 
@@ -39259,15 +39240,6 @@ L=false
 aw:Destroy()
 end,
 Variant="Primary",
-},
-{
-Title="Minimize",
-Callback=function()
-L=false
-aw:Close()
-end,
-Variant="Primary",
-Stacked=true,
 },
 },
 }
