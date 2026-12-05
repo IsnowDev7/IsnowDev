@@ -25950,9 +25950,8 @@ IconThemed=g.IconThemed,
 Background=g.Background,
 BackgroundImageTransparency=g.BackgroundImageTransparency,
 Duration=g.Duration or 5,
-Color=g.Color,
 Buttons=g.Buttons or{},
-CanClose=g.CanClose==true,
+CanClose=g.CanClose~=false,
 UIElements={},
 Closed=false,
 }
@@ -26002,18 +26001,8 @@ g.Window,
 "Notification",
 h.IconThemed
 )
-i.Size=UDim2.new(0,28,0,28)
+i.Size=UDim2.new(0,26,0,26)
 i.Position=UDim2.new(0,f.UIPadding,0,f.UIPadding)
-if h.Color then
-for _,x in ipairs(i:GetDescendants()) do
-if x:IsA("ImageLabel") then
-x.ImageColor3=h.Color
-end
-end
-if i:IsA("ImageLabel") then
-i.ImageColor3=h.Color
-end
-end
 
 end
 
@@ -26052,10 +26041,6 @@ ImageColor3="NotificationDuration",
 
 })
 
-if h.Color then
-m.ImageColor3=h.Color
-end
-
 local p=d("Frame",{
 Size=UDim2.new(1,h.Icon and-28-f.UIPadding or 0,1,0),
 Position=UDim2.new(1,0,0,0),
@@ -26076,7 +26061,7 @@ TextWrapped=true,
 TextXAlignment="Left",
 RichText=true,
 BackgroundTransparency=1,
-TextSize=20,
+TextSize=18,
 ThemeTag={
 TextColor3="NotificationTitle",
 TextTransparency="NotificationTitleTransparency",
@@ -26098,7 +26083,7 @@ TextXAlignment="Left",
 RichText=true,
 BackgroundTransparency=1,
 
-TextSize=16,
+TextSize=15,
 ThemeTag={
 TextColor3="NotificationContent",
 TextTransparency="NotificationContentTransparency",
@@ -26109,48 +26094,26 @@ Parent=p,
 })
 end
 
-if #h.Buttons>0 then
-local btnRow=d("Frame",{
-Size=UDim2.new(1,0,0,40),
-BackgroundTransparency=1,
-LayoutOrder=99,
-Parent=p,
-},{
-d("UIListLayout",{
-FillDirection="Horizontal",
-SortOrder="LayoutOrder",
-Padding=UDim.new(0,8),
-}),
-})
-for _,bt in ipairs(h.Buttons) do
-a.load's'.New(bt.Title,bt.Icon,function()
-if bt.Callback then
-bt.Callback()
-end
-if bt.Close~=false then
-h:Close()
-end
-end,bt.Variant or"Secondary",btnRow).Size=UDim2.new(1/#h.Buttons,-4,1,0)
-end
-end
-
 local r=b.NewRoundFrame(f.UICorner,"Squircle",{
 Size=UDim2.new(1,0,0,0),
 Position=UDim2.new(2,0,1,0),
 AnchorPoint=Vector2.new(0,1),
 AutomaticSize="Y",
-ImageTransparency=0,
-ImageColor3=Color3.new(0,0,0),
+ImageTransparency=0.05,
+ThemeTag={
+ImageColor3="Notification",
+},
 
 },{
 b.NewRoundFrame(f.UICorner,"Squircle",{
 Size=UDim2.new(1,0,1,0),
-ImageColor3=Color3.new(0,0,0),
-ImageTransparency=1,
+ThemeTag={
+ImageColor3="Notification2",
+ImageTransparency="Notification2Transparency",
+},
 }),
 d("Frame",{
-Position=UDim2.new(0,0,0,-6),
-Size=UDim2.new(1,0,0,6),
+Size=UDim2.new(1,0,1,0),
 BackgroundTransparency=1,
 Name="DurationFrame",
 },{
@@ -29608,17 +29571,16 @@ VerticalAlignment="Center",
 }),
 ai,
 ac("UIPadding",{
-PaddingLeft=UDim.new(0,14),
-PaddingRight=UDim.new(0,14),
+PaddingLeft=UDim.new(0,11),
+PaddingRight=UDim.new(0,11),
 }),
 }),
 ac("UIPadding",{
-PaddingLeft=UDim.new(0,20),
-PaddingRight=UDim.new(0,20),
+PaddingLeft=UDim.new(0,4),
+PaddingRight=UDim.new(0,4),
 })
 })
 
--- Keep the draggable overlay exactly as wide as the visible open button.
 ag.Button=ao
 
 
@@ -31486,16 +31448,15 @@ LockedTitle=ak.LockedTitle,
 Value=ak.Value or{},
 Icons=ak.Icons or nil,
 IsTooltip=ak.IsTooltip~=false,
--- Keep the value in the thumb by default; callers can opt into the side textbox.
-IsTextbox=ak.IsTextbox==true,
+IsTextbox=ak.IsTextbox,
 Step=ak.Step or 1,
 Callback=ak.Callback or function()end,
 UIElements={},
 IsFocusing=false,
 
-Width=ak.Width or 145,
+Width=ak.Width or 130,
 TextBoxWidth=ak.Window.NewElements and 40 or 30,
-ThumbSize=15,
+ThumbSize=13,
 IconSize=26,
 }
 if al.Icons=={}then
@@ -31584,7 +31545,7 @@ Tags=ak.Tags,
 
 al.UIElements.SliderIcon=ae.NewRoundFrame(99,"Squircle",{
 ImageTransparency=0.95,
-Size=UDim2.new(1,not al.IsTextbox and-aw or(-al.TextBoxWidth-8),0,5),
+Size=UDim2.new(1,not al.IsTextbox and-aw or(-al.TextBoxWidth-8),0,4),
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
 Name="Frame",
@@ -31620,29 +31581,9 @@ ImageColor3=Color3.new(1,1,1),
 Name="Highlight",
 ImageTransparency=0.5,
 }),
-af("TextLabel",{
-Name="Value",
-Size=UDim2.new(1,0,1,0),
-BackgroundTransparency=1,
-Text=FormatValue(ap),
-TextColor3=Color3.new(0,0,0),
-TextSize=11,
-FontFace=Font.new(ae.Font,Enum.FontWeight.SemiBold),
-TextXAlignment="Center",
-TextYAlignment="Center",
-ZIndex=2,
-}),
 }),
 }),
 })
-
-al.UIElements.SliderValue=al.UIElements.SliderIcon.Frame.Thumb:FindFirstChild("Value")
-
-local function UpdateSliderValueLabel(value)
-if al.UIElements.SliderValue then
-al.UIElements.SliderValue.Text=FormatValue(value)
-end
-end
 
 al.UIElements.SliderContainer=af("Frame",{
 Size=UDim2.new(al.Title==nil and 1 or 0,al.Title==nil and 0 or al.Width,0,0),
@@ -31690,11 +31631,9 @@ true,
 "Small",
 false
 )
--- Place the colored value capsule above the white slider thumb.
-ax.Container.AnchorPoint=Vector2.new(0.5,1)
-ax.Container.Position=UDim2.new(0.5,0,0,-8)
--- Keep the colored value capsule hidden until the slider is actively dragged.
-ax.Container.Visible=false
+ax.Container.AnchorPoint=Vector2.new(0.5,0.5)
+ax.Container.Position=UDim2.new(0.5,0,0.5,0)
+ax:Open()
 end
 
 function al.Lock(ay)
@@ -31732,9 +31671,6 @@ if aB then
 am=(aB.UserInputType==Enum.UserInputType.Touch)
 ay.ScrollingEnabled=false
 ai=true
-if al.UIElements.SliderValue then
-al.UIElements.SliderValue.Visible=false
-end
 
 local b=am and aB.Position.X or ac:GetMouseLocation().X
 local d=math.clamp(
@@ -31749,7 +31685,6 @@ aA=math.clamp(aA,al.Value.Min or 0,al.Value.Max or 100)
 if aA~=aq then
 ag(al.UIElements.SliderIcon.Frame,0.05,{Size=UDim2.new(d,0,1,0)}):Play()
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aA)
-UpdateSliderValueLabel(aA)
 if ax then
 ax.TitleFrame.Text=FormatValue(aA)
 end
@@ -31771,7 +31706,6 @@ aA=CalculateValue(al.Value.Min+g*(al.Value.Max-al.Value.Min))
 if aA~=aq then
 ag(al.UIElements.SliderIcon.Frame,0.05,{Size=UDim2.new(g,0,1,0)}):Play()
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aA)
-UpdateSliderValueLabel(aA)
 if ax then
 ax.TitleFrame.Text=FormatValue(aA)
 end
@@ -31795,15 +31729,6 @@ ai=false
 ay.ScrollingEnabled=true
 
 ak.WindUI.CurrentInput=nil
-
--- Return to the normal white slider thumb when dragging ends.
-if al.UIElements.SliderValue then
-al.UIElements.SliderValue.Visible=true
-end
-if ax then
-ax:Close(false)
-ax.Container.Visible=false
-end
 
 if ak.Window.NewElements then
 ag(al.UIElements.SliderIcon.Frame.Thumb,0.2,{
@@ -31832,7 +31757,6 @@ aA=CalculateValue(al.Value.Min+b*(al.Value.Max-al.Value.Min))
 if aA~=aq then
 ag(al.UIElements.SliderIcon.Frame,0.05,{Size=UDim2.new(b,0,1,0)}):Play()
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aA)
-UpdateSliderValueLabel(aA)
 if ax then
 ax.TitleFrame.Text=FormatValue(aA)
 end
@@ -31876,7 +31800,6 @@ if aA then
 al:Set(aA)
 else
 al.UIElements.SliderContainer.TextBox.Text=FormatValue(aq)
-UpdateSliderValueLabel(aq)
 if ax then
 ax.TitleFrame.Text=FormatValue(aq)
 end
@@ -32838,6 +32761,7 @@ Icon=typeof(ax)=="table"and ax.Icon or nil,
 IconSize=typeof(ax)=="table"and ax.IconSize or nil,
 Original=ax,
 Selected=false,
+IconOnly=typeof(ax)=="table"and ax.IconOnly or false,
 Locked=typeof(ax)=="table"and ax.Locked or false,
 UIElements={},
 }
@@ -32910,6 +32834,7 @@ Size=UDim2.new(1,az and-aq.TabPadding-aq.TabIcon or 0,0,0),
 BackgroundTransparency=1,
 AutomaticSize="Y",
 Name="Title",
+Visible=not ay.IconOnly,
 },{
 al("TextLabel",{
 Text=ay.Name,
@@ -35998,6 +35923,7 @@ Icon=ap.Icon,
 IconColor=ap.IconColor,
 IconShape=ap.IconShape,
 IconThemed=ap.IconThemed,
+IconOnly=ap.IconOnly==true,
 Locked=ap.Locked,
 ShowTabTitle=ap.ShowTabTitle,
 TabTitleAlign=ap.TabTitleAlign or"Left",
@@ -36086,6 +36012,7 @@ SortOrder="LayoutOrder",
 Padding=UDim.new(0,2+(Window.UIPadding/2)),
 FillDirection="Horizontal",
 VerticalAlignment="Center",
+HorizontalAlignment=ar.IconOnly and"Center"or"Left",
 }),
 al("TextLabel",{
 Text=ar.Title,
@@ -36099,6 +36026,7 @@ FontFace=Font.new(ak.Font,Enum.FontWeight.Medium),
 TextWrapped=true,
 RichText=true,
 AutomaticSize="Y",
+Visible=not ar.IconOnly,
 LayoutOrder=2,
 TextXAlignment="Left",
 BackgroundTransparency=1,
