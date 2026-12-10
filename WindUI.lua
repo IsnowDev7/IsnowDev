@@ -38290,7 +38290,8 @@ M.Position=UDim2.new(0.5,0,0.5,0)
 M.ImageLabel.ImageTransparency=aw.Topbar.ButtonsType=="Default"and 0 or 1
 
 if aw.Topbar.ButtonsType~="Default"then
-M.ImageLabel.ImageColor3=an.GetTextColorForHSB(J)
+local topbarColor=typeof(J)=="Color3" and J or Color3.new(1,1,1)
+M.ImageLabel.ImageColor3=an.GetTextColorForHSB(topbarColor)
 end
 
 local N=ao("TextButton",{
