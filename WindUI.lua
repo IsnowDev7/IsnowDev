@@ -38996,27 +38996,20 @@ H:SelectTab(L)
 end
 
 function aw.ToggleSidebar(J)
-		local L=aw.UIElements.SideBarContainer
-		local K=aw.UIElements.SideBar
-		local M=aw.UIElements.MainBar
-	local N=not aw.SidebarHidden
-	aw.SidebarHidden=N
-	local O=N and 0 or aw.SideBarWidth
-	local P=N and aw.SideBarWidth or 0
-		if not N then
-			L.Visible=true
-			K.Visible=true
-		end
-	ap(L,0.25,{Size=UDim2.new(0,O,1,L.Size.Y.Offset)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
-	ap(M,0.25,{Size=UDim2.new(1,-P,1,-aw.Topbar.Height)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
+	local L=aw.UIElements.SideBarContainer
+	local K=aw.UIElements.SideBar
+	local M=aw.UIElements.MainBar
+	local N=L.Visible
 	if N then
-		task.delay(0.25,function()
-			if aw.SidebarHidden then
-				L.Visible=false
-				K.Visible=false
-			end
-		end)
+		L.Visible=false
+		K.Visible=false
+		M.Size=UDim2.new(1,0,1,-aw.Topbar.Height)
+	else
+		L.Visible=true
+		K.Visible=true
+		M.Size=UDim2.new(1,-aw.SideBarWidth,1,-aw.Topbar.Height)
 	end
+	aw.SidebarHidden=not N
 	return not N
 end
 
