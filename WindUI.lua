@@ -38997,13 +38997,21 @@ end
 function aw.ToggleSidebar(J)
 	local L=aw.UIElements.SideBarContainer
 	local M=aw.UIElements.MainBar
-	local N=L.Visible
-	if N then
-		L.Visible=false
-		M.Size=UDim2.new(1,0,1,-aw.Topbar.Height)
-	else
+	local N=not aw.SidebarHidden
+	aw.SidebarHidden=N
+	local O=N and 0 or aw.SideBarWidth
+	local P=N and aw.SideBarWidth or 0
+	if not N then
 		L.Visible=true
-		M.Size=UDim2.new(1,-aw.SideBarWidth,1,-aw.Topbar.Height)
+	end
+	ap(L,0.25,{Size=UDim2.new(0,O,1,L.Size.Y.Offset)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
+	ap(M,0.25,{Size=UDim2.new(1,-P,1,-aw.Topbar.Height)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
+	if N then
+		task.delay(0.25,function()
+			if aw.SidebarHidden then
+				L.Visible=false
+			end
+		end)
 	end
 	return not N
 end
