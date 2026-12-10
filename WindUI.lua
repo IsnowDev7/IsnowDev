@@ -38996,21 +38996,24 @@ H:SelectTab(L)
 end
 
 function aw.ToggleSidebar(J)
-	local L=aw.UIElements.SideBarContainer
-	local M=aw.UIElements.MainBar
+		local L=aw.UIElements.SideBarContainer
+		local K=aw.UIElements.SideBar
+		local M=aw.UIElements.MainBar
 	local N=not aw.SidebarHidden
 	aw.SidebarHidden=N
 	local O=N and 0 or aw.SideBarWidth
 	local P=N and aw.SideBarWidth or 0
-	if not N then
-		L.Visible=true
-	end
+		if not N then
+			L.Visible=true
+			K.Visible=true
+		end
 	ap(L,0.25,{Size=UDim2.new(0,O,1,L.Size.Y.Offset)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 	ap(M,0.25,{Size=UDim2.new(1,-P,1,-aw.Topbar.Height)},Enum.EasingStyle.Quint,Enum.EasingDirection.Out):Play()
 	if N then
 		task.delay(0.25,function()
 			if aw.SidebarHidden then
 				L.Visible=false
+				K.Visible=false
 			end
 		end)
 	end
@@ -39032,7 +39035,7 @@ function aw.AddSettingsTab(J)
 	end
 	table.sort(M)
 
-	L:Dropdown({
+		L:Dropdown({
 		Title="Theme",
 		Desc="Choose the WindUI theme",
 		Values=M,
@@ -39043,8 +39046,39 @@ function aw.AddSettingsTab(J)
 				av.WindUI:SetTheme(O)
 			end
 		end,
-	})
-	aw.SettingsTab=L
+		})
+
+		local N=aw.ConfigManager and (aw.ConfigManager:GetConfig("settings") or aw.ConfigManager:CreateConfig("settings",true))
+		L:Toggle({
+			Title="Performance Mode",
+			Desc="Reduce panel rendering while enabled",
+			Value=false,
+			Callback=function(O)
+				aw:SetPanelBackground(not O)
+				av.WindUI:SetUIScale(O and 0.9 or 1)
+			end,
+		})
+		L:Button({
+			Title="Save Configuration",
+			Desc="Save the current UI settings",
+			Icon="save",
+			Callback=function()
+				if N then
+					N:Save()
+				end
+			end,
+		})
+		L:Button({
+			Title="Load Configuration",
+			Desc="Load the saved UI settings",
+			Icon="folder-open",
+			Callback=function()
+				if N then
+					N:Load()
+				end
+			end,
+		})
+		aw.SettingsTab=L
 	return L
 end
 
@@ -39834,6 +39868,20 @@ function aa.ToggleAcrylic(az,aA)
 if aa.Window and aa.Window.AcrylicPaint and aa.Window.AcrylicPaint.Model then
 aa.Window.Acrylic=aA
 aa.Window.BlurBackground=aA
+if not aa.BlurEffect then
+	 aa.BlurEffect=Instance.new("BlurEffect")
+	 aa.BlurEffect.Size=0
+end
+if aA then
+	 aa.BlurEffect.Parent=game:GetService("Lighting")
+end
+as.Tween(
+	 aa.BlurEffect,
+	0.3,
+	{Size=aA and 18 or 0},
+	Enum.EasingStyle.Quint,
+	Enum.EasingDirection.Out
+):Play()
 as.Tween(
 	aa.Window.AcrylicPaint.Model,
 	0.3,
@@ -39844,11 +39892,14 @@ as.Tween(
 if aA then
 au.Enable()
 else
-task.delay(0.3,function()
-	if aa.Window and not aa.Window.BlurBackground then
-		au.Disable()
-	end
-end)
+	task.delay(0.3,function()
+		if aa.Window and not aa.Window.BlurBackground then
+			au.Disable()
+			if aa.BlurEffect then
+				aa.BlurEffect.Parent=nil
+			end
+		end
+	end)
 end
 end
 end
