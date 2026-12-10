@@ -38988,6 +38988,51 @@ function aw.SelectTab(J,L)
 H:SelectTab(L)
 end
 
+function aw.ToggleSidebar(J)
+	local L=aw.UIElements.SideBarContainer
+	local M=aw.UIElements.MainBar
+	local N=L.Visible
+	if N then
+		L.Visible=false
+		M.Size=UDim2.new(1,0,1,-aw.Topbar.Height)
+	else
+		L.Visible=true
+		M.Size=UDim2.new(1,-aw.SideBarWidth,1,-aw.Topbar.Height)
+	end
+	return not N
+end
+
+function aw.AddSettingsTab(J)
+	if aw.SettingsTab then
+		return aw.SettingsTab
+	end
+
+	local L=aw:Tab({
+		Title="Settings",
+		Icon="settings",
+	})
+	local M={}
+	for N in next,av.WindUI:GetThemes() do
+		table.insert(M,N)
+	end
+	table.sort(M)
+
+	L:Dropdown({
+		Title="Theme",
+		Desc="Choose the WindUI theme",
+		Values=M,
+		Value=av.WindUI:GetCurrentTheme(),
+		Callback=function(N)
+			local O=type(N)=="table"and(N.Title or N.Value)or N
+			if O then
+				av.WindUI:SetTheme(O)
+			end
+		end,
+	})
+	aw.SettingsTab=L
+	return L
+end
+
 function aw.Section(J,L)
 return G.New(
 L,
@@ -39276,7 +39321,7 @@ Callback=function()
 L=false
 aw:Destroy()
 end,
-	Variant="Destructive",
+		Variant="Primary",
 },
 },
 }
