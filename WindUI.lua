@@ -38231,11 +38231,11 @@ LayoutOrder=G or 999,
 ZIndex=9999,
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
-	ImageColor3=H or (aw.Topbar.ButtonsType~="Default"and(J or Color3.fromHex"#ff3030")or nil),
-	ThemeTag=aw.Topbar.ButtonsType=="Default"and not H and{
+	ImageColor3=typeof(H)=="Color3"and H or (aw.Topbar.ButtonsType~="Default"and(typeof(J)=="Color3"and J or Color3.fromHex"#ff3030")or nil),
+	ThemeTag=aw.Topbar.ButtonsType=="Default"and typeof(H)~="Color3"and{
 	ImageColor3="Text",
 	}or nil,
-ImageTransparency=(aw.Topbar.ButtonsType=="Default"and not H)and 1 or 0,
+	ImageTransparency=(aw.Topbar.ButtonsType=="Default"and typeof(H)~="Color3")and 1 or 0,
 },
 {
 
