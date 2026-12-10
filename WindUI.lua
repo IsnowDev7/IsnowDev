@@ -24756,9 +24756,9 @@ WindowSearchBarBackground="Dialog",
 
 TabBackground="Hover",
 TabBackgroundHover="Hover",
-TabBackgroundHoverTransparency=0.97,
+TabBackgroundHoverTransparency=1,
 TabBackgroundActive="Hover",
-TabBackgroundActiveTransparency=0.93,
+TabBackgroundActiveTransparency=1,
 TabText="Text",
 TabTextTransparency=0.3,
 TabTextTransparencyActive=0,
@@ -24767,7 +24767,7 @@ TabIcon="Icon",
 TabIconTransparency=0.4,
 TabIconTransparencyActive=0.1,
 TabBorderTransparency=1,
-TabBorderTransparencyActive=0.75,
+TabBorderTransparencyActive=1,
 TabBorder="White",
 
 ElementBackground="Text",
@@ -35001,28 +35001,31 @@ end
 ar.Size=UDim2.new(1,au,0,0)
 end
 
-local au=aa.NewRoundFrame(am.Window.ElementConfig.UICorner,"Squircle",{
+local au=af("Frame",{
 Size=UDim2.new(1,0,0,0),
-BackgroundTransparency=1,
+BackgroundTransparency=an.Box and 0.95 or 1,
 Parent=am.Parent,
-
 AutomaticSize="Y",
-ThemeTag={
-ImageTransparency=an.Box and"SectionBoxBackgroundTransparency"or nil,
-ImageColor3="SectionBoxBackground",
+Name="Section",
+ThemeTag=an.Box and {
+BackgroundColor3="SectionBoxBackground",
+BackgroundTransparency="SectionBoxBackgroundTransparency",
+} or nil,
 },
-ImageTransparency=not an.Box and 1 or nil,
-},{
-aa.NewRoundFrame(am.Window.ElementConfig.UICorner-1,"SquircleOutline",{
+{
+af("UICorner",{
+CornerRadius=UDim.new(0,am.Window.ElementConfig.UICorner),
+}),
+an.Box and an.BoxBorder and af("UIStroke",{
+Thickness=1,
+ThemeTag={
+Color="SectionBoxBorder",
+Transparency="SectionBoxBorderTransparency",
+},
+}) or nil,
+af("Frame",{
 Size=UDim2.new(1,0,1,0),
-
-
-
-ThemeTag={
-
-ImageColor3="SectionBoxBorder",
-},
-ImageTransparency=an.Box and an.BoxBorder and 0.92 or 1,
+BackgroundTransparency=1,
 Name="Outline",
 ClipsDescendants=true,
 },{
@@ -35034,23 +35037,11 @@ Text="",
 Name="Top",
 },{
 an.Box and af("UIPadding",{
-PaddingTop=UDim.new(
-0,
-am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)
-),
-PaddingLeft=UDim.new(
-0,
-am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)
-),
-PaddingRight=UDim.new(
-0,
-am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)
-),
-PaddingBottom=UDim.new(
-0,
-am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)
-),
-})or nil,
+PaddingTop=UDim.new(0,am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)),
+PaddingLeft=UDim.new(0,am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)),
+PaddingRight=UDim.new(0,am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)),
+PaddingBottom=UDim.new(0,am.Window.ElementConfig.UIPadding+(am.Window.NewElements and 4 or 0)),
+}) or nil,
 ao,
 ar,
 af("UIListLayout",{
@@ -35073,7 +35064,7 @@ an.Box and af("UIPadding",{
 PaddingLeft=UDim.new(0,am.Window.ElementConfig.UIPadding/1.5),
 PaddingRight=UDim.new(0,am.Window.ElementConfig.UIPadding/1.5),
 PaddingBottom=UDim.new(0,am.Window.ElementConfig.UIPadding/1.5),
-})or nil,
+}) or nil,
 af("UIListLayout",{
 FillDirection="Vertical",
 Padding=UDim.new(0,am.Tab.Gap),
@@ -35084,10 +35075,6 @@ VerticalAlignment="Top",
 })
 
 
-
-
-
-an.ElementFrame=au
 
 au.Outline.Top:GetPropertyChangedSignal"AbsoluteSize":Connect(function()
 au.Outline.Content.Position=UDim2.new(0,0,0,(au.Outline.Top.AbsoluteSize.Y/am.UIScale)+10)
@@ -38306,45 +38293,22 @@ if aw.Topbar.ButtonsType~="Default"then
 M.ImageLabel.ImageColor3=an.GetTextColorForHSB(J)
 end
 
-local N=an.NewRoundFrame(
-aw.Topbar.ButtonsType=="Default"and aw.UICorner-(aw.UIPadding/2)or 999,
-"Squircle",
-{
+local N=ao("Frame",{
 Size=aw.Topbar.ButtonsType=="Default"
 and UDim2.new(0,aw.Topbar.Height-16,0,aw.Topbar.Height-16)
 or UDim2.new(0,14,0,14),
 LayoutOrder=G or 999,
-
-
 ZIndex=9999,
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
-	ImageColor3=typeof(H)=="Color3"and H or (aw.Topbar.ButtonsType~="Default"and(typeof(J)=="Color3"and J or Color3.fromHex"#ff3030")or nil),
-	ThemeTag=aw.Topbar.ButtonsType=="Default"and typeof(H)~="Color3"and{
-	ImageColor3="Text",
-	}or nil,
-	ImageTransparency=(aw.Topbar.ButtonsType=="Default"and typeof(H)~="Color3")and 1 or 0,
+BackgroundTransparency=1,
 },
 {
-
-
-
-
-
-
-
-
-
-
-
-
 M,
 ao("UIScale",{
 Scale=1,
 }),
-},
-true
-)
+})
 
 local O=ao("Frame",{
 Size=aw.Topbar.ButtonsType~="Default"and UDim2.new(0,24,0,24)
@@ -38370,7 +38334,7 @@ end
 end)
 an.AddSignal(N.MouseEnter,function()
 if aw.Topbar.ButtonsType=="Default"then
-ap(N,0.15,{ImageTransparency=0.93}):Play()
+ap(N,0.15,{BackgroundTransparency=1}):Play()
 
 
 else
@@ -38399,7 +38363,7 @@ end)
 
 an.AddSignal(N.MouseLeave,function()
 if aw.Topbar.ButtonsType=="Default"then
-ap(N,0.1,{ImageTransparency=1}):Play()
+ap(N,0.1,{BackgroundTransparency=1}):Play()
 
 
 else
@@ -38494,7 +38458,6 @@ end
 
 
 
-if _G.__WindUIGlassRim then pcall(_G.__WindUIGlassRim,aw.UIElements.Main,aw.UICorner) end
 aw.OpenButtonMain=a.load'G'.New(aw)
 
 task.spawn(function()
