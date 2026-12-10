@@ -26822,14 +26822,14 @@ AutomaticSize="X",
 Parent=ai,
 BackgroundTransparency=1,
 },{
-ab.NewRoundFrame(am,"Squircle",{
-ThemeTag={
-ImageColor3=ah~="White"and"Button"or nil,
-},
-ImageColor3=ah=="White"and Color3.new(1,1,1)or nil,
-Size=UDim2.new(1,0,1,0),
+	ab.NewRoundFrame(am,"Squircle",{
+		ThemeTag={
+		ImageColor3=ah~="White"and ah~="Destructive"and"Button"or nil,
+		},
+		ImageColor3=ah=="Destructive"and Color3.fromHex"#EF4444"or ah=="White"and Color3.new(1,1,1)or nil,
+		Size=UDim2.new(1,0,1,0),
 Name="Squircle",
-ImageTransparency=ah=="Primary"and 0 or ah=="White"and 0 or 0.9,
+		ImageTransparency=(ah=="Primary"or ah=="Destructive")and 0 or ah=="White"and 0 or 0.9,
 }),
 
 ab.NewRoundFrame(am,"Squircle",{
@@ -26907,9 +26907,9 @@ BackgroundTransparency=1,
 FontFace=ab.FontFace(Enum.FontWeight.SemiBold),
 Text=ae or"Button",
 ThemeTag={
-TextColor3=(ah~="Primary"and ah~="White")and"Text",
+TextColor3=(ah~="Primary"and ah~="White"and ah~="Destructive")and"Text",
 },
-TextColor3=ah=="Primary"and Color3.new(1,1,1)
+		TextColor3=(ah=="Primary"or ah=="Destructive")and Color3.new(1,1,1)
 or ah=="White"and Color3.new(0,0,0)
 or nil,
 AutomaticSize="XY",
@@ -38231,11 +38231,11 @@ LayoutOrder=G or 999,
 ZIndex=9999,
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
-ImageColor3=aw.Topbar.ButtonsType~="Default"and(J or Color3.fromHex"#ff3030")or nil,
-ThemeTag=aw.Topbar.ButtonsType=="Default"and{
-ImageColor3="Text",
-}or nil,
-ImageTransparency=aw.Topbar.ButtonsType=="Default"and 1 or 0,
+	ImageColor3=H or (aw.Topbar.ButtonsType~="Default"and(J or Color3.fromHex"#ff3030")or nil),
+	ThemeTag=aw.Topbar.ButtonsType=="Default"and not H and{
+	ImageColor3="Text",
+	}or nil,
+ImageTransparency=(aw.Topbar.ButtonsType=="Default"and not H)and 1 or 0,
 },
 {
 
@@ -38580,7 +38580,7 @@ end
 
 
 
-end,(aw.Topbar.ButtonsType=="Default"and 997 or 998),nil,Color3.fromHex"#F4C948")
+end,(aw.Topbar.ButtonsType=="Default"and 997 or 998),nil,Color3.fromHex"#3B82F6")
 
 function aw.OnOpen(F,G)
 aw.OnOpenCallback=G
@@ -39276,7 +39276,7 @@ Callback=function()
 L=false
 aw:Destroy()
 end,
-Variant="Primary",
+	Variant="Destructive",
 },
 },
 }
