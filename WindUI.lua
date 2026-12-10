@@ -37354,7 +37354,8 @@ HideSearchBar=av.HideSearchBar~=false,
 ScrollBarEnabled=av.ScrollBarEnabled or false,
 SideBarWidth=av.SideBarWidth or(av.IconOnly and 50 or 200),
 IconOnly=av.IconOnly or false,
-Acrylic=av.Acrylic or false,
+	BlurBackground=av.BlurBackground or av.Acrylic or false,
+	Acrylic=av.BlurBackground or av.Acrylic or false,
 NewElements=av.NewElements or false,
 IgnoreAlerts=av.IgnoreAlerts or false,
 HidePanelBackground=av.HidePanelBackground or false,
@@ -37442,8 +37443,8 @@ if aw.Folder then
 aw.ConfigManager=au:Init(aw)
 end
 
-if aw.Acrylic then local
-az=am.AcrylicPaint{UseAcrylic=aw.Acrylic}
+if aw.BlurBackground then local
+az=am.AcrylicPaint{UseAcrylic=true}
 
 aw.AcrylicPaint=az
 end
@@ -38592,7 +38593,7 @@ function aw.OnDestroy(F,G)
 aw.OnDestroyCallback=G
 end
 
-if av.WindUI.UseAcrylic then
+if aw.BlurBackground and aw.AcrylicPaint then
 aw.AcrylicPaint.AddParent(aw.UIElements.Main)
 end
 
@@ -39832,11 +39833,22 @@ end
 function aa.ToggleAcrylic(az,aA)
 if aa.Window and aa.Window.AcrylicPaint and aa.Window.AcrylicPaint.Model then
 aa.Window.Acrylic=aA
-aa.Window.AcrylicPaint.Model.Transparency=aA and 0.98 or 1
+aa.Window.BlurBackground=aA
+as.Tween(
+	aa.Window.AcrylicPaint.Model,
+	0.3,
+	{Transparency=aA and 0.98 or 1},
+	Enum.EasingStyle.Quint,
+	Enum.EasingDirection.Out
+):Play()
 if aA then
 au.Enable()
 else
-au.Disable()
+task.delay(0.3,function()
+	if aa.Window and not aa.Window.BlurBackground then
+		au.Disable()
+	end
+end)
 end
 end
 end
@@ -40015,7 +40027,7 @@ local h=aB(aA)
 aa.Transparent=aA.Transparent
 aa.Window=h
 
-if aA.Acrylic then
+if aA.BlurBackground or aA.Acrylic then
 au.init()
 end
 
