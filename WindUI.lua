@@ -38293,7 +38293,7 @@ if aw.Topbar.ButtonsType~="Default"then
 M.ImageLabel.ImageColor3=an.GetTextColorForHSB(J)
 end
 
-local N=ao("Frame",{
+local N=ao("TextButton",{
 Size=aw.Topbar.ButtonsType=="Default"
 and UDim2.new(0,aw.Topbar.Height-16,0,aw.Topbar.Height-16)
 or UDim2.new(0,14,0,14),
@@ -38302,6 +38302,8 @@ ZIndex=9999,
 AnchorPoint=Vector2.new(0.5,0.5),
 Position=UDim2.new(0.5,0,0.5,0),
 BackgroundTransparency=1,
+Text="",
+AutoButtonColor=false,
 },
 {
 M,
