@@ -25584,9 +25584,6 @@ end
 function p.NewRoundFrame(r,u,v,x,z,A)
 local res=table.pack(i:New(r,u,v,x,z,nil))
 local f=res[1]
-if typeof(f)=="Instance" and f:IsA("GuiObject") and string.find(tostring(u),"Squircle") then
-	pcall(p.GlassRim,f,typeof(r)=="number" and r or 12)
-end
 return table.unpack(res,1,res.n)
 end
 
@@ -35074,6 +35071,9 @@ VerticalAlignment="Top",
 }),
 })
 
+if an.Box and an.BoxBorder and aa.GlassRim then
+pcall(aa.GlassRim,au,am.Window.ElementConfig.UICorner)
+end
 
 
 au.Outline.Top:GetPropertyChangedSignal"AbsoluteSize":Connect(function()
@@ -38459,6 +38459,10 @@ end
 
 
 aw.OpenButtonMain=a.load'G'.New(aw)
+
+if an.GlassRim then
+pcall(an.GlassRim,aw.UIElements.Main,aw.UICorner)
+end
 
 task.spawn(function()
 if aw.Icon then
