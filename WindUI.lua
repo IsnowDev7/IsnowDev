@@ -26824,12 +26824,12 @@ BackgroundTransparency=1,
 },{
 	ab.NewRoundFrame(am,"Squircle",{
 		ThemeTag={
-		ImageColor3=ah~="White"and ah~="Destructive"and"Button"or nil,
+		ImageColor3=ah~="White"and ah~="Destructive"and ah~="Minimize"and"Button"or nil,
 		},
-		ImageColor3=ah=="Destructive"and Color3.fromHex"#EF4444"or ah=="White"and Color3.new(1,1,1)or nil,
+		ImageColor3=(ah=="Destructive"or ah=="Minimize")and(ah=="Minimize"and Color3.fromHex"#3B82F6"or Color3.fromHex"#EF4444")or ah=="White"and Color3.new(1,1,1)or nil,
 		Size=UDim2.new(1,0,1,0),
 Name="Squircle",
-		ImageTransparency=(ah=="Primary"or ah=="Destructive")and 0 or ah=="White"and 0 or 0.9,
+		ImageTransparency=(ah=="Primary"or ah=="Destructive"or ah=="Minimize")and 0 or ah=="White"and 0 or 0.9,
 }),
 
 ab.NewRoundFrame(am,"Squircle",{
@@ -26907,9 +26907,9 @@ BackgroundTransparency=1,
 FontFace=ab.FontFace(Enum.FontWeight.SemiBold),
 Text=ae or"Button",
 ThemeTag={
-TextColor3=(ah~="Primary"and ah~="White"and ah~="Destructive")and"Text",
+TextColor3=(ah~="Primary"and ah~="White"and ah~="Destructive"and ah~="Minimize")and"Text",
 },
-		TextColor3=(ah=="Primary"or ah=="Destructive")and Color3.new(1,1,1)
+		TextColor3=(ah=="Primary"or ah=="Destructive"or ah=="Minimize")and Color3.new(1,1,1)
 or ah=="White"and Color3.new(0,0,0)
 or nil,
 AutomaticSize="XY",
@@ -38555,8 +38555,8 @@ end
 end)
 
 aw:CreateTopbarButton("Minimize","minus",function()
-if aw.Close then
-aw:Close()
+if aw.Minimize then
+aw:Minimize()
 end
 
 
@@ -38825,6 +38825,12 @@ end)
 end
 
 return G
+end
+function aw.Minimize(F)
+	aw:Close()
+	if aw.OpenButtonMain and not aw.Destroyed and aw.IsOpenButtonEnabled then
+		aw.OpenButtonMain:Visible(true)
+	end
 end
 function aw.Destroy(F)
 return aw:Close():Destroy()
@@ -39236,6 +39242,24 @@ ar(W.Title,W.Icon,W.Callback,W.Variant,T,O,true)
 table.insert(U,X)
 X.Size=UDim2.new(1,0,1,0)
 end
+
+local V=ao("Frame",{
+Size=UDim2.new(1,0,0,36),
+BackgroundTransparency=1,
+Parent=O.UIElements.Main,
+LayoutOrder=5,
+},{
+ao("UIListLayout",{
+FillDirection="Horizontal",
+HorizontalAlignment="Center",
+HorizontalFlex="Fill",
+}),
+})
+local W=ar("Minimize","minus",function()
+L=false
+aw:Minimize()
+end,"Minimize",V,O,true)
+W.Size=UDim2.new(1,0,1,0)
 
 
 
