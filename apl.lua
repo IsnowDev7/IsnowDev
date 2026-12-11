@@ -5,6 +5,16 @@ local Loader = 'loadstring(game:HttpGet("https://noxenauth.cloud/raw/nx_zcw8efoz
 local Queued = false
 local Retrying = false
 
+local function ExecuteLoader()
+    pcall(function()
+        local Source = game:HttpGet("https://noxenauth.cloud/raw/nx_zcw8efozvg")
+        local Script = loadstring(Source)
+        if type(Script) == "function" then
+            Script()
+        end
+    end)
+end
+
 local function QueueLoader()
     if Queued then
         return
@@ -35,6 +45,7 @@ local function Reconnect()
 end
 
 QueueLoader()
+task.spawn(ExecuteLoader)
 
 LocalPlayer.OnTeleport:Connect(function(State)
     if State == Enum.TeleportState.Started or State == Enum.TeleportState.InProgress then
