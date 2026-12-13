@@ -2767,7 +2767,8 @@ function UI.new(options)
 
 	local CCU_CFG = cfg.CCU or cfg.PlayerCount or {}
 	local SHOW_CCU = asBool(CCU_CFG.Enabled, false)
-	local CCU_URL = tostring(CCU_CFG.Url or "https://isnowanalytics.onrender.com/api/stats")
+	local DEFAULT_CCU_URL = "https://isnowanalytics.onrender.com/api/stats"
+	local CCU_URL = tostring(CCU_CFG.Url or DEFAULT_CCU_URL)
 
 	-- With the Keyless card on, Discord starts collapsed so both cards fit
 	local DISCORD_STARTS_OPEN = SHOW_DISCORD_CARD and not SHOW_WEBSITE_CARD and HAS_DISCORD and not SHOW_KEYLESS_CARD
@@ -3756,21 +3757,32 @@ markTitleFont(hubTitle)
 
 	local function refreshCCU()
 		task.spawn(function()
-			local ok, body = pcall(function()
-				return game:HttpGet(CCU_URL)
-			end)
-			if not ok or type(body) ~= "string" then
-				ccuSub.Text = "Unavailable"
-				return
+			local urls = { CCU_URL }
+			if CCU_URL ~= DEFAULT_CCU_URL then
+				table.insert(urls, DEFAULT_CCU_URL)
 			end
-			local decoded, data = pcall(function()
-				return HttpService:JSONDecode(body)
-			end)
-			if decoded and type(data) == "table" and tonumber(data.active) then
-				ccuSub.Text = tostring(math.floor(tonumber(data.active))) .. " online"
-			else
-				ccuSub.Text = "Unavailable"
+			for _, url in ipairs(urls) do
+				local ok, body = pcall(function()
+					return game:HttpGet(url)
+				end)
+				if ok and type(body) == "string" and body ~= "" then
+					local decoded, data = pcall(function()
+						return HttpService:JSONDecode(body)
+					end)
+					if decoded and type(data) == "table" then
+						local value = data.currentCcu or data.ccu or data.active or data.online
+						if type(data.data) == "table" then
+							value = value or data.data.currentCcu or data.data.ccu or data.data.active or data.data.online
+						end
+						value = tonumber(value)
+						if value then
+							ccuSub.Text = tostring(math.floor(value)) .. " online"
+							return
+						end
+					end
+				end
 			end
+			ccuSub.Text = "Unavailable"
 		end)
 	end
 
