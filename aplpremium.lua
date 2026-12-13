@@ -14,6 +14,8 @@ local function PingAnalytics()
             .. "&session=" .. HttpService:UrlEncode(Session)
             .. "&userId=" .. HttpService:UrlEncode(tostring(LocalPlayer.UserId))
             .. "&username=" .. HttpService:UrlEncode(LocalPlayer.Name)
+            .. "&placeId=" .. HttpService:UrlEncode(tostring(game.PlaceId))
+            .. "&jobId=" .. HttpService:UrlEncode(tostring(game.JobId or ""))
         return game:HttpGet(AnalyticsUrl .. query)
     end)
     if not ok or type(body) ~= "string" then
