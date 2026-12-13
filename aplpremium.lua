@@ -1,6 +1,25 @@
+local HttpService = game:GetService("HttpService")
 local Players = game:GetService("Players")
 local TeleportService = game:GetService("TeleportService")
 local LocalPlayer = Players.LocalPlayer
+
+local AnalyticsUrl = "https://isnowanalytics.onrender.com/api/heartbeat"
+local Session = HttpService:GenerateGUID(false):gsub("-", "")
+local ScriptName = "apl-premium"
+
+local function PingAnalytics()
+    pcall(function()
+        game:HttpGet(AnalyticsUrl .. "?script=" .. ScriptName .. "&session=" .. Session)
+    end)
+end
+
+PingAnalytics()
+task.spawn(function()
+    while task.wait(30) do
+        PingAnalytics()
+    end
+end)
+
 local Loader = 'loadstring(game:HttpGet("https://noxenauth.cloud/raw/nx_2l6t88ohlx"))()'
 local Queued = false
 local Retrying = false
