@@ -46,7 +46,7 @@ task.spawn(function()
     end
 end)
 
-local Loader = 'loadstring(game:HttpGet("https://noxenauth.cloud/raw/nx_2l6t88ohlx"))()'
+local Loader = 'loadstring(game:HttpGet("https://raw.githubusercontent.com/IsnowDev7/IsnowDev/refs/heads/main/aplpremium.lua"))()'
 local Queued = false
 local Retrying = false
 
