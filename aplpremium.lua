@@ -6,17 +6,43 @@ local LocalPlayer = Players.LocalPlayer
 local AnalyticsUrl = "https://isnowanalytics.onrender.com/api/heartbeat"
 local Session = HttpService:GenerateGUID(false):gsub("-", "")
 local ScriptName = "apl-premium"
+local Stopped = false
 
 local function PingAnalytics()
-    pcall(function()
-        game:HttpGet(AnalyticsUrl .. "?script=" .. ScriptName .. "&session=" .. Session)
+    local ok, body = pcall(function()
+        local query = "?script=" .. HttpService:UrlEncode(ScriptName)
+            .. "&session=" .. HttpService:UrlEncode(Session)
+            .. "&userId=" .. HttpService:UrlEncode(tostring(LocalPlayer.UserId))
+            .. "&username=" .. HttpService:UrlEncode(LocalPlayer.Name)
+        return game:HttpGet(AnalyticsUrl .. query)
     end)
+    if not ok or type(body) ~= "string" then
+        return true
+    end
+
+    local decoded, result = pcall(function()
+        return HttpService:JSONDecode(body)
+    end)
+    if decoded and type(result) == "table" and (result.banned or result.kick) then
+        Stopped = true
+        pcall(function()
+            LocalPlayer:Kick(tostring(result.reason or "Access revoked"))
+        end)
+        return false
+    end
+    return true
 end
 
-PingAnalytics()
+if not PingAnalytics() then
+    return
+end
+
 task.spawn(function()
-    while task.wait(30) do
-        PingAnalytics()
+    while not Stopped do
+        task.wait(30)
+        if not Stopped then
+            PingAnalytics()
+        end
     end
 end)
 
