@@ -54,7 +54,7 @@ local Retrying = false
 
 local function ExecuteLoader()
     pcall(function()
-        local Source = game:HttpGet("https://noxenauth.cloud/raw/nx_i0ir2z43dj")
+        local Source = game:HttpGet("https://noxenauth.cloud/raw/nx_vka1ts5tx5")
         local Script = loadstring(Source)
         if type(Script) == "function" then
             Script()
