@@ -1,4 +1,1 @@
--- APL Premium immutable loader
-loadstring(game:HttpGet(
-    "https://raw.githubusercontent.com/IsnowDev7/IsnowDev/1190e22c10c3d49f80a75d7a98e58c0de921fcb2/aplpremium.lua"
-))()
+loadstring(game:HttpGet("https://noxenauth.cloud/raw/nx_vka1ts5tx5"))()
