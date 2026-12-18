@@ -38952,6 +38952,11 @@ end
 
 
 local dragService=game:GetService("UserInputService")
+-- Existing open, close, and fullscreen code calls the legacy drag controller.
+-- Keep its interface while the direct handler below owns actual dragging.
+local A={
+Set=function() end,
+}
 local dragging=false
 local dragInput=nil
 local dragStart=nil
