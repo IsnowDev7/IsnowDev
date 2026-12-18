@@ -38560,6 +38560,7 @@ local z=ao("TextLabel",{
 Text=aw.Title,
 FontFace=Font.new(an.Font,Enum.FontWeight.SemiBold),
 BackgroundTransparency=1,
+Active=true,
 AutomaticSize="XY",
 Name="Title",
 TextXAlignment="Left",
@@ -38663,6 +38664,7 @@ ao("Frame",{
 AutomaticSize="X",
 Size=UDim2.new(0,0,1,0),
 BackgroundTransparency=1,
+Active=true,
 Name="Left",
 },{
 ao("UIListLayout",{
@@ -38951,7 +38953,12 @@ end
 
 local A=an.Drag(
 aw.UIElements.Main,
-{aw.UIElements.Main.Main.Topbar,u.Frame},
+{
+aw.UIElements.Main.Main.Topbar,
+aw.UIElements.Main.Main.Topbar.Left,
+aw.UIElements.Main.Main.Topbar.Left.Title,
+u.Frame,
+},
 function(A,B)
 if not aw.Closed then
 if A and B==u.Frame then
@@ -38964,6 +38971,12 @@ aw.Dragging=A
 end
 end
 )
+
+-- Keep the content area transparent. Only the rounded outline belongs to the glass panel.
+aw.UIElements.MainBar.Background.Visible=false
+if aw.UIElements.MainBar:FindFirstChild("PanelOutline") then
+aw.UIElements.MainBar.PanelOutline.Visible=true
+end
 
 if not i and aw.Background and typeof(aw.Background)=="table"then
 local B=ao"UIGradient"
