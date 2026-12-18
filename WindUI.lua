@@ -36399,6 +36399,7 @@ SelectedTab=nil,
 TabCount=0,
 ToolTipParent=nil,
 TabHighlight=nil,
+SuppressTabClick=false,
 
 OnChangeFunc=function(ao)end,
 }
@@ -36751,11 +36752,88 @@ ao.Tabs[as]=ar
 ar.ContainerFrame=ar.UIElements.ContainerFrameCanvas
 
 -- Tabs are click-selectable only. Window dragging never changes the selected tab.
+local tabDragging=false
+local tabDragMoved=false
+local tabDragInput=nil
+local tabDragStart=nil
+
 ak.AddSignal(ar.UIElements.Main.MouseButton1Click,function()
-if not ar.Locked then
+if not ar.Locked and not ao.SuppressTabClick then
  ao:SelectTab(as)
 end
 end)
+
+if ar.IconOnly then
+ak.AddSignal(ar.UIElements.Main.InputBegan,function(input)
+if ar.Locked then return end
+if input.UserInputType~=Enum.UserInputType.MouseButton1
+and input.UserInputType~=Enum.UserInputType.Touch then return end
+
+tabDragging=true
+tabDragMoved=false
+tabDragInput=input
+tabDragStart=input.Position
+
+local changedConnection
+local endedConnection
+
+local function updateTabDrag(position)
+if not tabDragging or tabDragInput~=input then return end
+local delta=position-tabDragStart
+if math.abs(delta.X)>6 or math.abs(delta.Y)>6 then
+tabDragMoved=true
+end
+end
+
+local function finishTabDrag(position)
+if not tabDragging or tabDragInput~=input then return end
+updateTabDrag(position)
+
+if tabDragMoved then
+local target
+for index,other in next,ao.Tabs do
+if not other.Locked then
+local main=other.UIElements.Main
+local topLeft=main.AbsolutePosition
+local size=main.AbsoluteSize
+if position.X>=topLeft.X and position.X<=topLeft.X+size.X
+and position.Y>=topLeft.Y and position.Y<=topLeft.Y+size.Y then
+target=index
+break
+end
+end
+end
+
+if target and target~=as then
+ao.SuppressTabClick=true
+ao:SelectTab(target)
+task.delay(0.12,function()
+ao.SuppressTabClick=false
+end)
+end
+end
+
+tabDragging=false
+tabDragInput=nil
+tabDragStart=nil
+if changedConnection then changedConnection:Disconnect() end
+if endedConnection then endedConnection:Disconnect() end
+end
+
+changedConnection=inputService.InputChanged:Connect(function(changed)
+if tabDragging and changed==input then
+updateTabDrag(changed.Position)
+elseif tabDragging and changed.UserInputType==Enum.UserInputType.MouseMovement then
+updateTabDrag(changed.Position)
+end
+end)
+endedConnection=inputService.InputEnded:Connect(function(ended)
+if ended==input then
+finishTabDrag(ended.Position)
+end
+end)
+end)
+end
 
 local aw
 local ax
@@ -37875,7 +37953,7 @@ BlurBackground=av.BlurBackground or false,
 BlurBackgroundSize=av.BlurBackgroundSize or 18,
 NewElements=av.NewElements or false,
 IgnoreAlerts=av.IgnoreAlerts or false,
-HidePanelBackground=av.HidePanelBackground~=false,
+HidePanelBackground=av.HidePanelBackground or false,
 AutoScale=av.AutoScale~=false,
 OpenButton=av.OpenButton,
 DragFrameSize=160,
@@ -38144,15 +38222,13 @@ ImageTransparency=1,
 	Visible=not aw.HidePanelBackground,
 	}),
 	an.NewRoundFrame(aw.UICorner+6,"SquircleOutline",{
-	Size=UDim2.new(1,-2,1,-2),
+Size=UDim2.new(1,2,1,2),
 	Position=UDim2.new(0.5,0,0.5,0),
 	AnchorPoint=Vector2.new(0.5,0.5),
-	ThemeTag={
-	ImageColor3="PanelOutline",
-	},
-	ImageTransparency=0,
-	ZIndex=4,
-	Name="PanelOutline",
+ImageColor3=Color3.fromRGB(168,168,178),
+ImageTransparency=0,
+ZIndex=4,
+Name="PanelOutline",
 	Visible=not aw.HidePanelBackground,
 	}),
 	 ao("UIPadding",{
@@ -39032,8 +39108,7 @@ an.AddSignal(dragService.InputEnded,endWindowDrag)
 -- Keep the content area transparent. Only the rounded outline belongs to the glass panel.
 local panelBackground=aw.UIElements.MainBar:FindFirstChild("Background")
 if panelBackground then
-panelBackground.Visible=true
-panelBackground.ImageTransparency=1
+panelBackground.Visible=not aw.HidePanelBackground
 end
 if aw.UIElements.MainBar:FindFirstChild("PanelOutline") then
 aw.UIElements.MainBar.PanelOutline.Visible=true
@@ -40255,11 +40330,10 @@ function aw.SetPanelBackground(J,L)
 if typeof(L)=="boolean"then
 aw.HidePanelBackground=true
 
--- Keep the panel object for layout compatibility, but never paint its fill.
+-- Keep the panel object and the outline synchronized with the requested panel state.
 local panelBackground=aw.UIElements.MainBar:FindFirstChild("Background")
 if panelBackground then
-panelBackground.Visible=true
-panelBackground.ImageTransparency=1
+panelBackground.Visible=not aw.HidePanelBackground
 end
 local outline=aw.UIElements.MainBar:FindFirstChild("PanelOutline")
 if outline then
