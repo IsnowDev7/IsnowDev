@@ -38133,10 +38133,10 @@ end
 	},{
 	an.NewRoundFrame(aw.UICorner+6,"Squircle",{
 	Size=UDim2.new(1,0,1,0),
-	ThemeTag={
-	ImageColor3="PanelBackground",
-	ImageTransparency="PanelBackgroundTransparency",
-	},
+ThemeTag={
+ImageColor3="PanelBackground",
+},
+ImageTransparency=1,
 
 
 	ZIndex=3,
@@ -39032,7 +39032,8 @@ an.AddSignal(dragService.InputEnded,endWindowDrag)
 -- Keep the content area transparent. Only the rounded outline belongs to the glass panel.
 local panelBackground=aw.UIElements.MainBar:FindFirstChild("Background")
 if panelBackground then
-panelBackground:Destroy()
+panelBackground.Visible=true
+panelBackground.ImageTransparency=1
 end
 if aw.UIElements.MainBar:FindFirstChild("PanelOutline") then
 aw.UIElements.MainBar.PanelOutline.Visible=true
@@ -40254,7 +40255,12 @@ function aw.SetPanelBackground(J,L)
 if typeof(L)=="boolean"then
 aw.HidePanelBackground=true
 
--- The fill is intentionally removed. Keep only the rounded outline.
+-- Keep the panel object for layout compatibility, but never paint its fill.
+local panelBackground=aw.UIElements.MainBar:FindFirstChild("Background")
+if panelBackground then
+panelBackground.Visible=true
+panelBackground.ImageTransparency=1
+end
 local outline=aw.UIElements.MainBar:FindFirstChild("PanelOutline")
 if outline then
 outline.Visible=true
