@@ -39030,8 +39030,10 @@ end)
 an.AddSignal(dragService.InputEnded,endWindowDrag)
 
 -- Keep the content area transparent. Only the rounded outline belongs to the glass panel.
-aw.UIElements.MainBar.Background.Visible=false
-aw.UIElements.MainBar.Background.ImageTransparency=1
+local panelBackground=aw.UIElements.MainBar:FindFirstChild("Background")
+if panelBackground then
+panelBackground:Destroy()
+end
 if aw.UIElements.MainBar:FindFirstChild("PanelOutline") then
 aw.UIElements.MainBar.PanelOutline.Visible=true
 end
@@ -40250,11 +40252,12 @@ end
 
 function aw.SetPanelBackground(J,L)
 if typeof(L)=="boolean"then
-aw.HidePanelBackground=L
+aw.HidePanelBackground=true
 
-aw.UIElements.MainBar.Background.Visible=not aw.HidePanelBackground
-if aw.UIElements.MainBar:FindFirstChild("PanelOutline") then
-	aw.UIElements.MainBar.PanelOutline.Visible=not aw.HidePanelBackground
+-- The fill is intentionally removed. Keep only the rounded outline.
+local outline=aw.UIElements.MainBar:FindFirstChild("PanelOutline")
+if outline then
+outline.Visible=true
 end
 
 if H then
