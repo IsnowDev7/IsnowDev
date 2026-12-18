@@ -36750,117 +36750,12 @@ ao.Tabs[as]=ar
 
 ar.ContainerFrame=ar.UIElements.ContainerFrameCanvas
 
-local tabDragging=false
-local tabDragMoved=false
-local tabDragInput=nil
-local tabDragStart=nil
-local tabChangedConnection
-local tabEndedConnection
-
-local function stopTabDrag(input)
-if not tabDragging or (input and input~=tabDragInput) then
-return
-end
-
-local position=input and input.Position or tabDragStart
-local target
-for index,other in next,ao.Tabs do
-if not other.Locked and other.UIElements.Main.Visible then
-local main=other.UIElements.Main
-local topLeft=main.AbsolutePosition
-local size=main.AbsoluteSize
-if position.X>=topLeft.X and position.X<=topLeft.X+size.X
-and position.Y>=topLeft.Y and position.Y<=topLeft.Y+size.Y then
-target=index
-break
-end
-end
-end
-
-tabDragging=false
-tabDragInput=nil
-tabDragStart=nil
-if tabChangedConnection then
-tabChangedConnection:Disconnect()
-tabChangedConnection=nil
-end
-if tabEndedConnection then
-tabEndedConnection:Disconnect()
-tabEndedConnection=nil
-end
-
-if tabDragMoved then
-ao.SuppressTabClick=true
-if target and target~=ar.Index then
-ao:SelectTab(target)
-end
-task.delay(0.12,function()
-ao.SuppressTabClick=false
-end)
-end
-tabDragMoved=false
-end
-
-ak.AddSignal(ar.UIElements.Main.InputBegan,function(input)
-if input.UserInputType~=Enum.UserInputType.MouseButton1
-and input.UserInputType~=Enum.UserInputType.Touch then
-return
-end
-
-tabDragging=true
-tabDragMoved=false
-tabDragInput=input
-tabDragStart=input.Position
-
-tabChangedConnection=inputService.InputChanged:Connect(function(changed)
-if not tabDragging
-or(changed.UserInputType~=Enum.UserInputType.MouseMovement
-and changed.UserInputType~=Enum.UserInputType.Touch)then
-return
-end
-local delta=changed.Position-tabDragStart
-if math.abs(delta.X)>6 or math.abs(delta.Y)>6 then
-tabDragMoved=true
-end
-if tabDragMoved and ao.MoveTabHighlight then
-local pos=changed.Position
-for index,other in next,ao.Tabs do
-if not other.Locked and other.UIElements.Main.Visible then
-local main=other.UIElements.Main
-local topLeft=main.AbsolutePosition
-local size=main.AbsoluteSize
-if pos.X>=topLeft.X and pos.X<=topLeft.X+size.X
-and pos.Y>=topLeft.Y and pos.Y<=topLeft.Y+size.Y then
-ao.MoveTabHighlight(other)
-break
-end
-end
-end
-end
-end)
-
-tabEndedConnection=inputService.InputEnded:Connect(function(ended)
-if ended==tabDragInput then
-stopTabDrag(ended)
-end
-end)
-end)
-
+-- Tabs are click-selectable only. Window dragging never changes the selected tab.
 ak.AddSignal(ar.UIElements.Main.MouseButton1Click,function()
-if not ar.Locked and not ao.SuppressTabClick and not tabDragMoved then
-ao:SelectTab(as)
+if not ar.Locked then
+ ao:SelectTab(as)
 end
 end)
-
-if Window.ScrollBarEnabled then
-an(
-ar.UIElements.ContainerFrame,
-ar.UIElements.ContainerFrameCanvas.ScrollSliderHolder,
-Window,
-4,
-WindUI
-)
-end
 
 local aw
 local ax
@@ -37980,7 +37875,7 @@ BlurBackground=av.BlurBackground or false,
 BlurBackgroundSize=av.BlurBackgroundSize or 18,
 NewElements=av.NewElements or false,
 IgnoreAlerts=av.IgnoreAlerts or false,
-HidePanelBackground=true,
+HidePanelBackground=av.HidePanelBackground or false,
 AutoScale=av.AutoScale~=false,
 OpenButton=av.OpenButton,
 DragFrameSize=160,
@@ -38246,7 +38141,7 @@ end
 
 	ZIndex=3,
 	Name="Background",
-	Visible=false,
+	Visible=not aw.HidePanelBackground,
 	}),
 	an.NewRoundFrame(aw.UICorner+6,"SquircleOutline",{
 	Size=UDim2.new(1,-2,1,-2),
@@ -38258,7 +38153,7 @@ end
 	ImageTransparency=0,
 	ZIndex=4,
 	Name="PanelOutline",
-	Visible=false,
+	Visible=not aw.HidePanelBackground,
 	}),
 	 ao("UIPadding",{
 
@@ -40285,7 +40180,10 @@ function aw.SetPanelBackground(J,L)
 if typeof(L)=="boolean"then
 aw.HidePanelBackground=L
 
-aw.UIElements.MainBar.Background.Visible=false
+aw.UIElements.MainBar.Background.Visible=not aw.HidePanelBackground
+if aw.UIElements.MainBar:FindFirstChild("PanelOutline") then
+	aw.UIElements.MainBar.PanelOutline.Visible=not aw.HidePanelBackground
+end
 
 if H then
 for M,N in next,H.Containers do
