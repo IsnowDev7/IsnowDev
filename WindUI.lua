@@ -38951,29 +38951,82 @@ end
 
 
 
-local A=an.Drag(
-aw.UIElements.Main,
-{
-aw.UIElements.Main.Main.Topbar,
-aw.UIElements.Main.Main.Topbar.Left,
-aw.UIElements.Main.Main.Topbar.Left.Title,
-u.Frame,
-},
-function(A,B)
-if not aw.Closed then
-if A and B==u.Frame then
+local dragService=game:GetService("UserInputService")
+local dragging=false
+local dragInput=nil
+local dragStart=nil
+local dragOrigin=nil
+
+local function pointInside(gui,point)
+if not gui or not gui.Visible then return false end
+local position=gui.AbsolutePosition
+local size=gui.AbsoluteSize
+return point.X>=position.X and point.X<=position.X+size.X
+and point.Y>=position.Y and point.Y<=position.Y+size.Y
+end
+
+local function isTopbarButton(point)
+for _,buttonData in next,aw.TopBarButtons do
+if buttonData and pointInside(buttonData.Object,point) then
+return true
+end
+end
+return false
+end
+
+local function updateWindowDrag(input)
+if not dragging or not dragStart or not dragOrigin then return end
+local delta=input.Position-dragStart
+aw.UIElements.Main.Position=UDim2.new(
+dragOrigin.X.Scale,
+dragOrigin.X.Offset+delta.X,
+dragOrigin.Y.Scale,
+dragOrigin.Y.Offset+delta.Y
+)
+aw.Position=aw.UIElements.Main.Position
+end
+
+local function beginWindowDrag(input)
+if aw.Closed or dragging then return end
+if input.UserInputType~=Enum.UserInputType.MouseButton1
+and input.UserInputType~=Enum.UserInputType.Touch then return end
+if isTopbarButton(input.Position) then return end
+dragging=true
+dragInput=input
+dragStart=input.Position
+dragOrigin=aw.UIElements.Main.Position
+aw.Dragging=true
 ap(u,0.1,{ImageTransparency=0.35}):Play()
-else
+end
+
+local function endWindowDrag(input)
+if not dragging then return end
+if input==dragInput
+or(input.UserInputType==Enum.UserInputType.MouseButton1
+and dragInput.UserInputType==Enum.UserInputType.MouseButton1)then
+dragging=false
+dragInput=nil
+dragStart=nil
+dragOrigin=nil
+aw.Dragging=false
 ap(u,0.2,{ImageTransparency=0.8}):Play()
 end
-aw.Position=aw.UIElements.Main.Position
-aw.Dragging=A
 end
+
+an.AddSignal(aw.UIElements.Main.Main.Topbar.InputBegan,beginWindowDrag)
+an.AddSignal(aw.UIElements.Main.Main.Topbar.Left.InputBegan,beginWindowDrag)
+an.AddSignal(aw.UIElements.Main.Main.Topbar.Left.Title.InputBegan,beginWindowDrag)
+an.AddSignal(dragService.InputChanged,function(input)
+if dragging and(input.UserInputType==Enum.UserInputType.MouseMovement
+or input.UserInputType==Enum.UserInputType.Touch)then
+updateWindowDrag(input)
 end
-)
+end)
+an.AddSignal(dragService.InputEnded,endWindowDrag)
 
 -- Keep the content area transparent. Only the rounded outline belongs to the glass panel.
 aw.UIElements.MainBar.Background.Visible=false
+aw.UIElements.MainBar.Background.ImageTransparency=1
 if aw.UIElements.MainBar:FindFirstChild("PanelOutline") then
 aw.UIElements.MainBar.PanelOutline.Visible=true
 end
