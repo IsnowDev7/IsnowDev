@@ -1674,8 +1674,7 @@ ShowingSomething=false,ShowSomething=nil,HideSomething=nil,BottomButton=nil,IsFl
 AccentColor or'Blue',AccentForegroundColor=i.AccentForegroundColor or'White',Holder=nil,Open=nil,Close=nil,Destroy=nil,
 SetTitle=nil,Tab=nil,Tag=nil,Dialog=nil,DarkeningFrame=nil,ActiveDialogs={},Config=i.Config,Flags={},AllElementsWithFlag
 ={},AllElements={},OnValueChange=nil,OnValueChangeFuncs={}}k.ElementRadius=k.Radius-(k.IsFlat and 9 or 4)local l,m,n,o=
-false,false,math.round(16*af.GlobalScale)*2,0.1 k.OnValueChange=af.SignalModule:New(k.OnValueChangeFuncs)k.Size=Vector2.
-new(math.clamp(k.Size.X,k.MinSize.X,k.MaxSize.X),math.clamp(k.Size.Y,k.MinSize.Y,k.MaxSize.Y))k.Flags=setmetatable({},{
+false,false,math.round(16*af.GlobalScale)*2,0.1 k.OnValueChange=af.SignalModule:New(k.OnValueChangeFuncs)local sizeX=typeof(k.Size)=='UDim2' and k.Size.X.Offset or k.Size.X local sizeY=typeof(k.Size)=='UDim2' and k.Size.Y.Offset or k.Size.Y k.Size=Vector2.new(math.clamp(sizeX,k.MinSize.X,k.MaxSize.X),math.clamp(sizeY,k.MinSize.Y,k.MaxSize.Y))k.Flags=setmetatable({},{
 __index=function(p,q:string):any return k.AllElementsWithFlag[q].Value end,__newindex=function(p,q:string,r:any)task.
 spawn(function()repeat task.wait()until k.AllElementsWithFlag[q]and k.AllElementsWithFlag[q].Set k.AllElementsWithFlag[q
 ]:Set(r)end)end,__iter=function()local p:string?return function()local q p,q=next(k.AllElementsWithFlag,p)if p then
